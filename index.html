@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IWOW - Video Sharing</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101014;color:white;font-family:Arial,sans-serif}
+header{height:65px;background:#191922;display:flex;align-items:center;justify-content:space-between;padding:0 15px;gap:10px;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+.search{flex:1;max-width:400px}
+.search input{width:100%;padding:11px;border-radius:22px;border:1px solid #555;background:#292936;color:white}
+button{cursor:pointer;border:0;border-radius:20px;padding:10px 15px;background:#7652e8;color:white}
+.layout{display:flex}
+aside{width:170px;background:#191922;min-height:100vh;padding:15px 10px;flex-shrink:0}
+aside div{padding:15px 8px;border-radius:8px;cursor:pointer}
+aside div:hover{background:#343445}
+main{flex:1;padding:20px;min-width:0}
+h2{margin-bottom:18px}
+.categories{display:flex;gap:10px;overflow-x:auto;margin-bottom:22px}
+.categories button{white-space:nowrap;background:#30303d}
+.categories button.active{background:white;color:#222}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:#1b1b24;border-radius:12px;overflow:hidden}
+.thumb{height:135px;background:linear-gradient(135deg,#35245d,#8350c9);display:flex;align-items:center;justify-content:center;font-size:45px}
+.thumb video{width:100%;height:100%;object-fit:cover}
+.info{padding:12px}
+.info h3{font-size:16px;margin-bottom:8px}
+.info p{font-size:13px;color:#aaa;margin-bottom:10px}
+.upload{background:#20202c;padding:15px;border-radius:12px;margin-bottom:22px}
+.upload input{display:block;margin:12px 0;max-width:100%;color:white}
+.upload input[type=text]{width:100%;padding:10px;background:#30303d;color:white;border:1px solid #555;border-radius:8px}
+#status{font-size:13px;color:#c4b5fd;margin-top:10px}
+@media(max-width:600px){
+aside{width:65px}
+aside div{font-size:12px;padding:15px 3px}
+main{padding:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.thumb{height:105px}
+header{padding:0 8px}
+.logo{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">▶ IWOW</div>
+<div class="search">
+<input id="search" type="search" placeholder="Search videos..." oninput="searchVideos()">
+</div>
+<button onclick="document.getElementById('file').click()">＋ Upload</button>
+</header>
+
+<div class="layout">
+<aside>
+<div onclick="showHome()">🏠 Home</div>
+<div onclick="showHome()">🔥 Explore</div>
+<div onclick="showHome()">📺 Videos</div>
+<div onclick="showUpload()">⬆ Upload</div>
+<div>👤 My Channel</div>
+</aside>
+
+<main>
+<h2>Welcome to IWOW</h2>
+
+<div class="categories">
+<button class="active" onclick="filterVideos('All',this)">All</button>
+<button onclick="filterVideos('Music',this)">Music</button>
+<button onclick="filterVideos('Gaming',this)">Gaming</button>
+<button onclick="filterVideos('Education',this)">Education</button>
+<button onclick="filterVideos('Technology',this)">Technology</button>
+</div>
+
+<div class="upload" id="uploadBox">
+<h3>Upload Your Video 🎬</h3>
+<input id="title" type="text" placeholder="Enter video title">
+<input id="category" type="text" placeholder="Category e.g. Music">
+<input id="file" type="file" accept="video/*">
+<button onclick="uploadVideo()">Publish Video</button>
+<p id="status">Select a video to preview it on this device.</p>
+</div>
+
+<div class="grid" id="videos">
+<div class="card" data-category="Technology">
+<div class="thumb">💻</div>
+<div class="info">
+<h3>Welcome to IWOW</h3>
+<p>IWOW Official • Demo video</p>
+</div>
+</div>
+<div class="card" data-category="Education">
+<div class="thumb">📚</div>
+<div class="info">
+<h3>Learn Something New</h3>
+<p>Education • Demo video</p>
+</div>
+</div>
+<div class="card" data-category="Gaming">
+<div class="thumb">🎮</div>
+<div class="info">
+<h3>Gaming World</h3>
+<p>Gaming • Demo video</p>
+</div>
+</div>
+<div class="card" data-category="Music">
+<div class="thumb">🎵</div>
+<div class="info">
+<h3>Music Channel</h3>
+<p>Music • Demo video</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+function uploadVideo(){
+ const title=document.getElementById('title').value.trim();
+ const category=document.getElementById('category').value.trim() || 'Other';
+ const file=document.getElementById('file').files[0];
+ const status=document.getElementById('status');
+
+ if(!title || !file){
+  status.textContent='Please enter a title and select a video.';
+  return;
+ }
+
+ if(file.size > 50*1024*1024){
+  status.textContent='Demo limit: video must be under 50 MB.';
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const card=document.createElement('div');
+ card.className='card';
+ card.dataset.category=category;
+ const thumb=document.createElement('div');
+ thumb.className='thumb';
+ const video=document.createElement('video');
+ video.src=url;
+ video.controls=true;
+ video.preload='metadata';
+ thumb.appendChild(video);
+ const info=document.createElement('div');
+ info.className='info';
+ const h=document.createElement('h3');
+ h.textContent=title;
+ const p=document.createElement('p');
+ p.textContent=category+' • Your video';
+ info.append(h,p);
+ card.append(thumb,info);
+ document.getElementById('videos').prepend(card);
+ document.getElementById('title').value='';
+ document.getElementById('file').value='';
+ status.textContent='Video added to this device preview!';
+}
+
+function searchVideos(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{
+ card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+ });
+}
+
+function filterVideos(category,button){
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('.card').forEach(card=>{
+ card.style.display=(category==='All'||card.dataset.category.toLowerCase()===category.toLowerCase())?'':'none';
+ });
+}
+
+function showUpload(){
+ document.getElementById('uploadBox').scrollIntoView({behavior:'smooth'});
+}
+
+function showHome(){
+ document.getElementById('search').value='';
+ filterVideos('All',document.querySelector('.categories button'));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
