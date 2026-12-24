@@ -55,12 +55,12 @@ import {
 
 // Replace this configuration with your Firebase Config
 const firebaseConfig = {
- apiKey: "YOUR_API_KEY",
+ apiKey,"AIzaSyAL7m5N-MThjrY6mhq-S-VE5LXlSLHd0SU ",
  authDomain: "iwow-336e5.firebaseapp.com",
  projectId: "iwow-336e5",
- storageBucket: "YOUR_STORAGE_BUCKET",
- messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
- appId: "YOUR_APP_ID"
+ storageBucket: "iwow-336e5.firebasestorage.app ",
+ messagingSenderId: "71634838331 ",
+ appId: "1:71634838331:web:0e68efa3b9e5bdaa56cd1e "
 };
 
 const app = initializeApp(firebaseConfig);
